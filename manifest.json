@@ -1,7 +1,7 @@
 {
   "id": "custom-clock",
   "name": "Custom Clock",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Digital clock like the built-in one, with 24-hour time and short date format Mon, 11/30/26.",
   "author": "cgeveere-byte",
   "license": "MIT",
@@ -12,7 +12,8 @@
   "defaultConfig": {
     "showSeconds": true,
     "showDate": true,
-    "dateFormat": "EEE, MM/dd/yy"
+    "dateFormat": "EEE, MM/dd/yy",
+    "dateScale": 1
   },
   "defaultSize": { "w": 640, "h": 280 },
   "defaultStyle": {
@@ -35,6 +36,16 @@
         "title": "Show date",
         "default": true,
         "ui:widget": "toggle",
+        "ui:group": "Display"
+      },
+      "dateScale": {
+        "type": "number",
+        "title": "Date size scale",
+        "description": "Relative size of the date line vs the time (1 = default)",
+        "default": 1,
+        "minimum": 0.4,
+        "maximum": 4,
+        "ui:widget": "slider",
         "ui:group": "Display"
       },
       "dateFormat": {

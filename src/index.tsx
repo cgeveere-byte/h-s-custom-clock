@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { hostFrameStyle } from './host-style';
 
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 
 export default function CustomClock({ config = {}, style = {}, timezone }: {
   config?: Record<string, unknown>;
@@ -11,6 +11,7 @@ export default function CustomClock({ config = {}, style = {}, timezone }: {
   const showSeconds = config.showSeconds !== false;
   const showDate = config.showDate !== false;
   const dateFormat = (config.dateFormat as string) || 'EEE, MM/dd/yy';
+  const dateScale = Math.max(0.4, Math.min(4, Number(config.dateScale) || 1));
 
   const [now, setNow] = useState(() => new Date());
 
@@ -48,6 +49,8 @@ export default function CustomClock({ config = {}, style = {}, timezone }: {
       dateStr = `${day}, ${md}/${yy}`;
     }
   }
+
+  const dateFontSize = `clamp(${(0.9 * dateScale).toFixed(2)}em, ${(5.5 * dateScale).toFixed(2)}cqmin, ${(2.2 * dateScale).toFixed(2)}em)`;
 
   return (
     <div
@@ -88,7 +91,7 @@ export default function CustomClock({ config = {}, style = {}, timezone }: {
         {showDate && dateStr && (
           <div
             style={{
-              fontSize: 'clamp(0.9em, 5.5cqmin, 2.2em)',
+              fontSize: dateFontSize,
               fontWeight: 400,
               opacity: 0.85,
               letterSpacing: '0.01em',
