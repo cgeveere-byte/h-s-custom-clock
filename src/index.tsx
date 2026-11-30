@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { hostFrameStyle } from './host-style';
 
-const VERSION = '1.0.0';
-
-function formatFooterTime(d: Date) {
-  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
-}
+const VERSION = '1.0.1';
 
 export default function CustomClock({ config = {}, style = {}, timezone }: {
   config?: Record<string, unknown>;
@@ -102,27 +98,6 @@ export default function CustomClock({ config = {}, style = {}, timezone }: {
             {dateStr}
           </div>
         )}
-      </div>
-
-      <div
-        style={{
-          position: 'absolute',
-          left: 12,
-          right: 12,
-          bottom: 6,
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-          fontSize: '10px',
-          lineHeight: 1.2,
-          opacity: 0.4,
-          pointerEvents: 'none',
-          userSelect: 'none',
-        }}
-      >
-        <span>v{VERSION}</span>
-        <span>Synced {formatFooterTime(now)}</span>
       </div>
     </div>
   );
