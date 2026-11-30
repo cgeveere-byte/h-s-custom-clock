@@ -1,0 +1,55 @@
+{
+  "id": "custom-clock",
+  "name": "Custom Clock",
+  "version": "1.0.0",
+  "description": "Digital clock like the built-in one, with 24-hour time and short date format Mon, 11/30/26.",
+  "author": "cgeveere-byte",
+  "license": "MIT",
+  "minAppVersion": "1.7.1",
+  "moduleType": "custom-clock",
+  "category": "Time & Date",
+  "icon": "Clock",
+  "defaultConfig": {
+    "showSeconds": true,
+    "showDate": true,
+    "dateFormat": "EEE, MM/dd/yy"
+  },
+  "defaultSize": { "w": 640, "h": 280 },
+  "defaultStyle": {
+    "padding": 16,
+    "backgroundColor": "rgba(0, 0, 0, 0.35)",
+    "fontFamily": "jost"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "showSeconds": {
+        "type": "boolean",
+        "title": "Show seconds",
+        "default": true,
+        "ui:widget": "toggle",
+        "ui:group": "Display"
+      },
+      "showDate": {
+        "type": "boolean",
+        "title": "Show date",
+        "default": true,
+        "ui:widget": "toggle",
+        "ui:group": "Display"
+      },
+      "dateFormat": {
+        "type": "string",
+        "title": "Date format",
+        "description": "date-fns style pattern. Default: EEE, MM/dd/yy → Mon, 11/30/26",
+        "default": "EEE, MM/dd/yy",
+        "ui:widget": "text",
+        "ui:group": "Display"
+      }
+    }
+  },
+  "exports": {
+    "component": "default"
+  },
+  "dataRequirements": [],
+  "permissions": []
+}
