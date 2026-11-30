@@ -1,7 +1,7 @@
 {
   "id": "custom-clock",
   "name": "Custom Clock",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Digital clock like the built-in one, with 24-hour time and short date format Mon, 11/30/26.",
   "author": "cgeveere-byte",
   "license": "MIT",
