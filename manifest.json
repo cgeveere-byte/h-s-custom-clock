@@ -1,7 +1,7 @@
 {
   "id": "custom-clock",
   "name": "Custom Clock",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Digital clock like the built-in one, with 24-hour time and short date format Mon, 11/30/26.",
   "author": "cgeveere-byte",
   "license": "MIT",
@@ -15,11 +15,21 @@
     "dateFormat": "EEE, MM/dd/yy",
     "dateScale": 1
   },
-  "defaultSize": { "w": 640, "h": 280 },
+  "defaultSize": {
+    "w": 640,
+    "h": 280
+  },
   "defaultStyle": {
+    "borderRadius": 12,
     "padding": 16,
-    "backgroundColor": "rgba(0, 0, 0, 0.35)",
-    "fontFamily": "jost"
+    "borderWidth": 1,
+    "borderColor": "rgba(255, 255, 255, 0.15)",
+    "backgroundColor": "rgba(0, 0, 0, 0.4)",
+    "backdropBlur": 12,
+    "shadowSize": 8,
+    "textColor": "#ffffff",
+    "fontSize": 12,
+    "fontFamily": "inter"
   },
   "configSchema": {
     "type": "object",
@@ -51,7 +61,7 @@
       "dateFormat": {
         "type": "string",
         "title": "Date format",
-        "description": "date-fns style pattern. Default: EEE, MM/dd/yy → Mon, 11/30/26",
+        "description": "date-fns style pattern. Default: EEE, MM/dd/yy \u2192 Mon, 11/30/26",
         "default": "EEE, MM/dd/yy",
         "ui:widget": "text",
         "ui:group": "Display"
