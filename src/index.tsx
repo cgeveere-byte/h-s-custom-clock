@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { hostFrameStyle } from './host-style';
 
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 
 export default function CustomClock({ config = {}, style = {}, timezone }: {
   config?: Record<string, unknown>;
